@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     """API Gateway settings."""
     SERVICE_NAME: str = "api-gateway"
     VERSION: str = "1.0.0"
+    DEBUG: bool = os.getenv("DEBUG", "false").lower() == "true"
+    ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
     
     # JWT Settings (must match User Service)
     JWT_SECRET_KEY: str = os.getenv("JWT_SECRET_KEY", "dev-secret-key-change-in-production")

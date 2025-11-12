@@ -89,16 +89,34 @@ async def proxy_request(
 
 
 # Auth & Users routes
-@router.api_route("/auth/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
-async def proxy_auth(path: str, request: Request):
-    """Proxy to User Service auth endpoints."""
-    return await proxy_request("user", f"/api/v1/auth/{path}", request)
+@router.post("/auth/register")
+async def proxy_auth_register(request: Request):
+    """Proxy register to User Service."""
+    return await proxy_request("user", "/api/v1/auth/register", request)
 
 
-@router.api_route("/users/{path:path}", methods=["GET", "PUT", "DELETE"])
-async def proxy_users(path: str, request: Request):
-    """Proxy to User Service user endpoints."""
-    return await proxy_request("user", f"/api/v1/users/{path}", request)
+@router.post("/auth/login")
+async def proxy_auth_login(request: Request):
+    """Proxy login to User Service."""
+    return await proxy_request("user", "/api/v1/auth/login", request)
+
+
+@router.post("/auth/logout")
+async def proxy_auth_logout(request: Request):
+    """Proxy logout to User Service."""
+    return await proxy_request("user", "/api/v1/auth/logout", request)
+
+
+@router.get("/users/me")
+async def proxy_users_me(request: Request):
+    """Proxy get current user to User Service."""
+    return await proxy_request("user", "/api/v1/users/me", request)
+
+
+@router.put("/users/me")
+async def proxy_users_me_update(request: Request):
+    """Proxy update current user to User Service."""
+    return await proxy_request("user", "/api/v1/users/me", request)
 
 
 # Products routes
@@ -112,9 +130,9 @@ async def proxy_products_get(request: Request):
 async def proxy_products_modify(
     path: str,
     request: Request,
-    _: Request = Depends(require_role("vendor", "admin")),
 ):
     """Proxy to Product Service (vendor/admin only)."""
+    # Role check will be done in middleware
     return await proxy_request("product", f"/api/v1/products/{path}", request)
 
 

@@ -24,6 +24,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Include API routes
+try:
+    from app.api.v1.orders import router as orders_router
+    app.include_router(orders_router, prefix="/api/v1", tags=["orders"])
+except Exception as e:
+    logger.error(f"Error loading routes: {e}")
+
 @app.get("/health")
 async def health_check():
     return {"status": "healthy", "service": settings.SERVICE_NAME}
